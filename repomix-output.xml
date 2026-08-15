@@ -1,0 +1,1608 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+app/
+  favicon.ico
+  globals.css
+  layout.tsx
+  page.tsx
+  robots.ts
+  sitemap.ts
+components/
+  AdmissionsEnquiry.tsx
+  Classes.tsx
+  Footer.tsx
+  Hero.tsx
+  LearningApproachAndTestimonials.tsx
+  Navbar.tsx
+  WhyChooseUs.tsx
+public/
+  file.svg
+  globe.svg
+  next.svg
+  students.png
+  vercel.svg
+  window.svg
+.gitignore
+AGENTS.md
+CLAUDE.md
+eslint.config.mjs
+next.config.ts
+package.json
+postcss.config.mjs
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="app/globals.css">
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-work-sans), system-ui, sans-serif;
+  --font-heading: var(--font-manrope), system-ui, sans-serif;
+
+  --color-primary: #001234;
+  --color-primary-container: #01255c;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #758ecb;
+  --color-secondary: #825500;
+  --color-secondary-container: #feae26;
+  --color-secondary-fixed: #ffddb4;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #131414;
+  --color-tertiary-container: #282828;
+  --color-on-tertiary-container: #908f8f;
+  --color-background: #f7f9fb;
+  --color-surface: #f7f9fb;
+  --color-surface-variant: #e0e3e5;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #444650;
+  --color-outline: #747781;
+  --color-outline-variant: #c4c6d1;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  --spacing-margin-mobile: 16px;
+  --spacing-gutter: 24px;
+  --spacing-container-max: 1280px;
+  --spacing-section-gap: 96px;
+  --spacing-unit: 8px;
+  --spacing-margin-desktop: 48px;
+}
+
+:root {
+  --background: #f7f9fb;
+  --foreground: #191c1e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Material Symbols Outlined settings */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga' !important;
+  -webkit-font-feature-settings: 'liga' !important;
+  text-rendering: optimizeLegibility;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Custom Stitch Utility Classes */
+.shadow-soft {
+  box-shadow: 0px 10px 30px rgba(1, 37, 92, 0.08);
+}
+
+.brand-gold-text {
+  color: #E89B09;
+}
+
+.brand-gold-bg {
+  background-color: #E89B09;
+}
+
+.brand-navy-bg {
+  background-color: #01255C;
+}
+
+/* Typography styles mapped from Stitch design */
+.font-body-lg {
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.font-display-lg {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+.text-display-lg {
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.font-body-md {
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}
+.text-body-md {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.font-label-md {
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}
+.text-label-md {
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.font-headline-lg {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+.text-headline-lg {
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.font-headline-md {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+.text-headline-md {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.font-headline-lg-mobile {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.font-caption {
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}
+.text-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+</file>
+
+<file path="app/layout.tsx">
+import type { Metadata } from "next";
+import { Manrope, Work_Sans } from "next/font/google";
+import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-work-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Tuition Centre in Tuticorin | Raji Tuition Centre",
+  description: "Raji Tuition Centre in Tuticorin / Thoothukudi, Tamil Nadu offers quality tutoring for classes LKG to 12th standard (State Board & CBSE). Concept-based learning, individual attention, and regular test series.",
+  keywords: [
+    "Tuition Centre in Tuticorin",
+    "Tuition Center in Thoothukudi",
+    "Raji Tuition Centre",
+    "CBSE Tuition Tuticorin",
+    "State Board Tuition Thoothukudi",
+    "School Tuition Tuticorin",
+    "LKG to 12th Tuition Tuticorin"
+  ],
+  authors: [{ name: "Raji Tuition Centre" }],
+  openGraph: {
+    title: "Tuition Centre in Tuticorin | Raji Tuition Centre",
+    description: "Expert concept-based learning, individual attention, and regular assessments for students LKG to 12th standard. Join Raji Tuition Centre today!",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Raji Tuition Centre",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tuition Centre in Tuticorin | Raji Tuition Centre",
+    description: "Expert coaching for classes LKG to 12th standard in Tuticorin.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  }
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className={`${manrope.variable} ${workSans.variable} h-full antialiased`}
+    >
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-neutral-dark font-sans">
+        {children}
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="app/page.tsx">
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Classes from "@/components/Classes";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import LearningApproachAndTestimonials from "@/components/LearningApproachAndTestimonials";
+import AdmissionsEnquiry from "@/components/AdmissionsEnquiry";
+import Footer from "@/components/Footer";
+
+export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Raji Tuition Centre",
+    "image": "https://rajituitioncentre.com/logo.png",
+    "telephone": "+91 89408 68181",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Tuticorin / Thoothukudi, Tamil Nadu",
+      "addressLocality": "Tuticorin / Thoothukudi",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 17:30-21:00",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "17:30",
+      "closes": "21:00"
+    },
+    "url": "https://rajituitioncentre.com"
+  };
+
+  return (
+    <>
+      {/* JSON-LD Structured Data Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+        <Classes />
+        <WhyChooseUs />
+        <LearningApproachAndTestimonials />
+        <AdmissionsEnquiry />
+      </main>
+      <Footer />
+    </>
+  );
+}
+</file>
+
+<file path="app/robots.ts">
+import { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: "https://rajituitioncentre.com/sitemap.xml",
+  };
+}
+</file>
+
+<file path="app/sitemap.ts">
+import { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: "https://rajituitioncentre.com",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1.0,
+    },
+  ];
+}
+</file>
+
+<file path="components/AdmissionsEnquiry.tsx">
+"use client";
+
+import React, { useState } from "react";
+
+interface FormData {
+  parentName: string;
+  studentName: string;
+  studentClass: string;
+  phoneNumber: string;
+  whatsAppNumber: string;
+  preferredTime: string;
+  message: string;
+}
+
+interface FormErrors {
+  parentName?: string;
+  studentName?: string;
+  studentClass?: string;
+  phoneNumber?: string;
+  whatsAppNumber?: string;
+}
+
+export default function AdmissionsEnquiry() {
+  const [formData, setFormData] = useState<FormData>({
+    parentName: "",
+    studentName: "",
+    studentClass: "",
+    phoneNumber: "",
+    whatsAppNumber: "",
+    preferredTime: "",
+    message: "",
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+    if (!formData.parentName.trim()) {
+      newErrors.parentName = "Parent name is required";
+    }
+    if (!formData.studentName.trim()) {
+      newErrors.studentName = "Student name is required";
+    }
+    if (!formData.studentClass) {
+      newErrors.studentClass = "Please select a standard";
+    }
+
+    const phoneRegex = /^[6-9]\d{9}$/;
+    const cleanPhone = formData.phoneNumber.replace(/\s+/g, "");
+    if (!formData.phoneNumber.trim()) {
+      newErrors.phoneNumber = "Phone number is required";
+    } else if (!phoneRegex.test(cleanPhone)) {
+      newErrors.phoneNumber = "Enter a valid 10-digit phone number";
+    }
+
+    if (formData.whatsAppNumber.trim()) {
+      const cleanWA = formData.whatsAppNumber.replace(/\s+/g, "");
+      if (!phoneRegex.test(cleanWA)) {
+        newErrors.whatsAppNumber = "Enter a valid 10-digit WhatsApp number";
+      }
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      setIsSuccess(true);
+
+      // Confetti burst
+      try {
+        const confettiModule = await import("canvas-confetti");
+        confettiModule.default({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      } catch (err) {
+        console.log("Confetti trigger failed:", err);
+      }
+
+      setFormData({
+        parentName: "",
+        studentName: "",
+        studentClass: "",
+        phoneNumber: "",
+        whatsAppNumber: "",
+        preferredTime: "",
+        message: "",
+      });
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="enquire">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Left Side: Info & Quick Action Panel */}
+        <div className="lg:col-span-4 flex flex-col gap-6">
+          {/* Timing & Location Info */}
+          <div className="bg-surface-container-low border border-outline-variant rounded-xl p-8 shadow-sm hover:shadow-md hover:border-primary/20 hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+            <h3 className="font-headline-md text-[20px] text-primary mb-6 uppercase">
+              Admissions Are Open!
+            </h3>
+            <p className="font-body-md text-on-surface-variant mb-8">
+              Give your child the right guidance and build a strong academic foundation for the future.
+            </p>
+            
+            <div className="flex flex-col gap-6">
+              <div className="flex gap-4 items-start">
+                <span className="material-symbols-outlined text-primary text-2xl mt-1">school</span>
+                <div>
+                  <div className="font-label-md text-label-md text-primary">CLASSES</div>
+                  <div className="font-body-md text-on-surface-variant">LKG to 12th Standard</div>
+                </div>
+              </div>
+              
+              <div className="flex gap-4 items-start">
+                <span className="material-symbols-outlined text-primary text-2xl mt-1">schedule</span>
+                <div>
+                  <div className="font-label-md text-label-md text-primary">TIMING</div>
+                  <div className="font-body-md text-on-surface-variant">5:30 PM – 9:00 PM</div>
+                </div>
+              </div>
+              
+              <div className="flex gap-4 items-start">
+                <span className="material-symbols-outlined text-primary text-2xl mt-1">location_on</span>
+                <div>
+                  <div className="font-label-md text-label-md text-primary">LOCATION</div>
+                  <div className="font-body-md text-on-surface-variant">Tuticorin / Thoothukudi, Tamil Nadu</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Action Box */}
+          <div className="bg-primary-fixed-dim/20 border border-outline-variant rounded-xl p-8 shadow-sm hover:shadow-md hover:border-primary/20 hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+            <h4 className="font-headline-md text-[18px] text-primary mb-4">
+              Have questions about admissions or classes? Contact us today!
+            </h4>
+            <div className="flex flex-col gap-3">
+              <a 
+                className="brand-navy-bg text-on-primary font-label-md text-label-md py-3 px-4 rounded text-center flex items-center justify-center gap-2 hover:opacity-90" 
+                href="tel:+918940868181"
+              >
+                <span className="material-symbols-outlined">call</span> CALL NOW
+              </a>
+              <a 
+                className="bg-[#25D366] text-white font-label-md text-label-md py-3 px-4 rounded text-center flex items-center justify-center gap-2 hover:opacity-90" 
+                href="https://wa.me/918940868181"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+                WHATSAPP US
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Interactive Form Container */}
+        <div className="lg:col-span-8 bg-surface border border-outline-variant rounded-xl p-8 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 ease-in-out">
+          <h2 className="font-headline-lg text-headline-lg text-primary mb-8 text-center uppercase">
+            ENQUIRE ABOUT TUITION CLASSES
+          </h2>
+
+          {isSuccess && (
+            <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-sm">
+              <span className="font-bold">Success!</span> Your enquiry has been submitted successfully. We will contact you soon.
+              <button 
+                type="button" 
+                onClick={() => setIsSuccess(false)}
+                className="block text-xs underline font-bold mt-2 hover:text-emerald-950"
+              >
+                Send another enquiry
+              </button>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6" noValidate>
+            {/* Parent Name */}
+            <div>
+              <label htmlFor="parentName" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Parent / Guardian Name <span className="text-error">*</span>
+              </label>
+              <input 
+                type="text"
+                id="parentName"
+                name="parentName"
+                value={formData.parentName}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={`w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm ${
+                  errors.parentName ? "border-rose-500 bg-rose-50/10" : ""
+                }`}
+                required
+              />
+              {errors.parentName && (
+                <span className="text-rose-500 text-xs font-semibold mt-1 block">{errors.parentName}</span>
+              )}
+            </div>
+
+            {/* Student Name */}
+            <div>
+              <label htmlFor="studentName" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Student Name <span className="text-error">*</span>
+              </label>
+              <input 
+                type="text"
+                id="studentName"
+                name="studentName"
+                value={formData.studentName}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={`w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm ${
+                  errors.studentName ? "border-rose-500 bg-rose-50/10" : ""
+                }`}
+                required
+              />
+              {errors.studentName && (
+                <span className="text-rose-500 text-xs font-semibold mt-1 block">{errors.studentName}</span>
+              )}
+            </div>
+
+            {/* Student Class */}
+            <div>
+              <label htmlFor="studentClass" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Student Class <span className="text-error">*</span>
+              </label>
+              <select 
+                id="studentClass"
+                name="studentClass"
+                value={formData.studentClass}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={`w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm ${
+                  errors.studentClass ? "border-rose-500 bg-rose-50/10" : ""
+                }`}
+                required
+              >
+                <option value="">Select Class</option>
+                <option value="lkg-5">LKG - 5th Standard</option>
+                <option value="6-8">6th - 8th Standard</option>
+                <option value="9-10">9th - 10th Standard</option>
+                <option value="11-12">11th - 12th Standard</option>
+              </select>
+              {errors.studentClass && (
+                <span className="text-rose-500 text-xs font-semibold mt-1 block">{errors.studentClass}</span>
+              )}
+            </div>
+
+            {/* Phone Number */}
+            <div>
+              <label htmlFor="phoneNumber" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Phone Number <span className="text-error">*</span>
+              </label>
+              <input 
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={`w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm ${
+                  errors.phoneNumber ? "border-rose-500 bg-rose-50/10" : ""
+                }`}
+                required
+              />
+              {errors.phoneNumber && (
+                <span className="text-rose-500 text-xs font-semibold mt-1 block">{errors.phoneNumber}</span>
+              )}
+            </div>
+
+            {/* WhatsApp Number */}
+            <div>
+              <label htmlFor="whatsAppNumber" className="block font-label-md text-[12px] text-on-surface-variant mb-1 flex items-center gap-1">
+                <span className="material-symbols-outlined text-[16px] text-[#25D366] fill">chat</span> 
+                WhatsApp Number
+              </label>
+              <input 
+                type="tel"
+                id="whatsAppNumber"
+                name="whatsAppNumber"
+                value={formData.whatsAppNumber}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className={`w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm ${
+                  errors.whatsAppNumber ? "border-rose-500 bg-rose-50/10" : ""
+                }`}
+              />
+              {errors.whatsAppNumber && (
+                <span className="text-rose-500 text-xs font-semibold mt-1 block">{errors.whatsAppNumber}</span>
+              )}
+            </div>
+
+            {/* Preferred Contact Time */}
+            <div>
+              <label htmlFor="preferredTime" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Preferred Contact Time
+              </label>
+              <select 
+                id="preferredTime"
+                name="preferredTime"
+                value={formData.preferredTime}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className="w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm"
+              >
+                <option value="">Select Time</option>
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="evening">Evening</option>
+              </select>
+            </div>
+
+            {/* Message */}
+            <div className="md:col-span-2">
+              <label htmlFor="message" className="block font-label-md text-[12px] text-on-surface-variant mb-1">
+                Message / Requirement
+              </label>
+              <textarea 
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className="w-full border border-outline-variant rounded bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none px-3 py-2 text-sm resize-none"
+                rows={3}
+              />
+            </div>
+
+            {/* Submit Button */}
+            <div className="md:col-span-2 pt-4 border-t border-outline-variant">
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full brand-navy-bg text-on-primary font-label-md text-label-md py-4 rounded hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-75 flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? "SUBMITTING..." : "SUBMIT ENQUIRY"}
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/Classes.tsx">
+"use client";
+
+export default function Classes() {
+  const classesList = [
+    {
+      standards: "LKG – 5th Standard",
+      icon: "child_care",
+      iconBg: "brand-gold-bg",
+      description: "Early foundational learning. Build strong fundamentals through simple and engaging learning."
+    },
+    {
+      standards: "6th – 8th Standard",
+      icon: "local_library",
+      iconBg: "brand-navy-bg",
+      description: "Strengthen core concepts and develop consistent study habits for middle school."
+    },
+    {
+      standards: "9th – 10th Standard",
+      icon: "school",
+      iconBg: "brand-gold-bg",
+      description: "Focused academic support, regular practice and 10th Standard board examination preparation."
+    },
+    {
+      standards: "11th – 12th Standard",
+      icon: "workspace_premium",
+      iconBg: "brand-navy-bg",
+      description: "Subject-focused guidance and consistent preparation for higher secondary and 12th Standard."
+    }
+  ];
+
+  return (
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low border-y border-outline-variant" id="classes">
+      <div className="max-w-container-max mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="font-headline-lg text-headline-lg text-primary mb-4">
+            TUITION CLASSES FROM LKG TO 12TH STANDARD
+          </h2>
+          <div className="w-24 h-1 brand-gold-bg mx-auto"></div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {classesList.map((item, index) => (
+            <div 
+              key={index} 
+              className="bg-surface rounded-xl border border-outline-variant p-8 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300 ease-in-out"
+            >
+              <div className={`w-20 h-20 rounded-full ${item.iconBg} flex items-center justify-center text-on-primary mb-6`}>
+                <span className="material-symbols-outlined text-4xl">{item.icon}</span>
+              </div>
+              <h3 className="font-headline-md text-headline-md text-primary mb-3">
+                {item.standards}
+              </h3>
+              <p className="font-body-md text-body-md text-on-surface-variant">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/Footer.tsx">
+"use client";
+
+export default function Footer() {
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const element = document.getElementById(targetId);
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  return (
+    <footer className="bg-primary dark:bg-tertiary-container text-on-primary dark:text-on-tertiary-container w-full py-section-gap" id="contact">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        {/* Brand Column */}
+        <div className="flex flex-col gap-4">
+          <a 
+            className="inline-block bg-white p-2 rounded w-max" 
+            href="#home"
+            onClick={(e) => handleSmoothScroll(e, "home")}
+          >
+            <img 
+              alt="Raji Tuition Centre Logo" 
+              className="h-16 w-auto object-contain" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd5bZfUUZ8w7R8NvdQpOnqC32AN_Fre3X9WhHJrMlVWhfPgSU2hvcLOxs8Aj9RsfuuFInNR7i3zphE84qFQCVeHibXoyo_8av5wL_gfctk9Pu1mFyEVdtKfPew5Srd5LAOU_UEKY4CL9bOC38kCxIzxwDzA04C30pjOQwWQGaZHbgb03MTGQJzzo_NBNDtLMshJGl5Cf54PL15s1Wyhe-ZN5y1O_t1uNXwIHnCeGHV2QKQkBl3Gj-w9hvgQSkf4PuT9hw"
+            />
+          </a>
+          <h4 className="text-headline-md font-headline-md font-bold text-on-primary mt-4">
+            Strong Concepts.<br />Bright Future.
+          </h4>
+          <p className="font-body-md text-body-md text-on-primary-container max-w-xs">
+            Helping students learn, grow and succeed with confidence.
+          </p>
+        </div>
+
+        {/* Quick Links Column */}
+        <div className="flex flex-col gap-4">
+          <h5 className="font-label-md text-label-md text-secondary-fixed font-semibold uppercase tracking-wider mb-2">
+            Quick Links
+          </h5>
+          <div className="grid grid-cols-2 gap-y-3">
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#home"
+              onClick={(e) => handleSmoothScroll(e, "home")}
+            >
+              Home
+            </a>
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#why-us"
+              onClick={(e) => handleSmoothScroll(e, "why-us")}
+            >
+              Why Us
+            </a>
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#about"
+              onClick={(e) => handleSmoothScroll(e, "about")}
+            >
+              About Us
+            </a>
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#testimonials"
+              onClick={(e) => handleSmoothScroll(e, "testimonials")}
+            >
+              Testimonials
+            </a>
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#classes"
+              onClick={(e) => handleSmoothScroll(e, "classes")}
+            >
+              Classes
+            </a>
+            <a 
+              className="text-on-primary-container dark:text-outline-variant hover:text-on-primary transition-colors hover:opacity-80" 
+              href="#contact"
+              onClick={(e) => handleSmoothScroll(e, "contact")}
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+
+        {/* Contact Column */}
+        <div className="flex flex-col gap-4">
+          <h5 className="font-label-md text-label-md text-secondary-fixed font-semibold uppercase tracking-wider mb-2">
+            Contact Us
+          </h5>
+          <a className="flex items-start gap-3 text-on-primary-container hover:text-on-primary transition-colors group" href="tel:+918940868181">
+            <span className="material-symbols-outlined mt-0.5 group-hover:text-secondary-fixed transition-colors">call</span>
+            <span className="font-body-md text-body-md">+91 89408 68181</span>
+          </a>
+          <div className="flex items-start gap-3 text-on-primary-container mt-2">
+            <span className="material-symbols-outlined mt-0.5 text-on-primary-container">location_on</span>
+            <span className="font-body-md text-body-md">Tuticorin / Thoothukudi, Tamil Nadu</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Copyright Bar */}
+      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-16 pt-8 border-t border-on-primary-container/30 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="font-caption text-caption text-on-primary-container">
+          &copy; 2026 Raji Tuition Centre. All Rights Reserved.
+        </p>
+        <p className="font-caption text-caption text-on-primary-container/60">
+          Designed for Better Learning. Built for Bright Futures.
+        </p>
+      </div>
+    </footer>
+  );
+}
+</file>
+
+<file path="components/Hero.tsx">
+"use client";
+
+export default function Hero() {
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const element = document.getElementById(targetId);
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  return (
+    <header className="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="home">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Left Column: Copy & Actions */}
+        <div className="flex flex-col gap-6">
+          <span className="brand-gold-text font-label-md text-label-md uppercase tracking-wider">
+            STRONG CONCEPTS. BRIGHT FUTURE.
+          </span>
+          <h1 className="font-display-lg text-display-lg text-primary">
+            Tuition Centre in Tuticorin – Raji Tuition Centre
+          </h1>
+          <div className="inline-block brand-navy-bg text-on-primary font-label-md text-label-md px-4 py-2 rounded-full w-max mt-2">
+            ADMISSIONS OPEN!
+          </div>
+          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Personalised tuition classes from LKG to 12th Standard with individual attention and regular tests.
+          </p>
+          
+          <div className="flex flex-wrap gap-4 mt-4">
+            <a 
+              className="brand-navy-bg text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:opacity-90 transition-opacity flex items-center gap-2" 
+              href="#enquire"
+              onClick={(e) => handleSmoothScroll(e, "enquire")}
+            >
+              Enquire Now 
+              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a 
+              className="border border-outline-variant text-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-surface-variant transition-colors flex items-center gap-2" 
+              href="tel:+918940868181"
+            >
+              <span className="material-symbols-outlined">call</span> Call Now
+            </a>
+          </div>
+
+          {/* Core Features Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-outline-variant">
+            <div className="flex flex-col items-center text-center gap-2">
+              <span className="material-symbols-outlined text-primary text-3xl">menu_book</span>
+              <span className="font-label-md text-[12px] text-on-surface-variant">All Subjects</span>
+            </div>
+            <div className="flex flex-col items-center text-center gap-2">
+              <span className="material-symbols-outlined text-primary text-3xl">groups</span>
+              <span className="font-label-md text-[12px] text-on-surface-variant">Individual Attention</span>
+            </div>
+            <div className="flex flex-col items-center text-center gap-2">
+              <span className="material-symbols-outlined text-primary text-3xl">quiz</span>
+              <span className="font-label-md text-[12px] text-on-surface-variant">Regular Tests</span>
+            </div>
+            <div className="flex flex-col items-center text-center gap-2">
+              <span className="material-symbols-outlined text-primary text-3xl">lightbulb</span>
+              <span className="font-label-md text-[12px] text-on-surface-variant">Concept-Based</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Hero Image */}
+        <div className="relative rounded-2xl overflow-hidden shadow-soft h-[500px]">
+          <img 
+            className="absolute inset-0 w-full h-full object-cover" 
+            alt="Raji Tuition Centre students attending tuition classes in Tuticorin"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC4CnerHF7AHnJs3vpxWvqx9EZ0HHQrk9r4twH7oI3u0ReFwCZEWyNbAa8tEtrYCZ31eQ_gmmEVOa_5qJ65TmL3_xfy86wTndIupwy2qg74kU-ckTP5T82KOGpDxdd-Cg1OiIXSUDclHHn0feyOsvzQt4O8iTSiel4ynObr9oNOiuNq0JYD0DcX4EEmOcs0H8FSMvx2HyJwlcYjgDnXO6EXoJNtC_9XYBeBk-J3tMFrmFnEnMmcDsYyQ"
+          />
+          {/* Decorative element mimicking the curved background in original design */}
+          <div className="absolute -right-20 -bottom-20 w-64 h-64 brand-gold-bg rounded-full opacity-20 blur-3xl"></div>
+        </div>
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="components/LearningApproachAndTestimonials.tsx">
+"use client";
+
+export default function LearningApproachAndTestimonials() {
+  const steps = [
+    {
+      number: "01 - Understand",
+      icon: "search",
+      iconBg: "bg-on-primary text-primary",
+      description: "Build a clear understanding of fundamental concepts."
+    },
+    {
+      number: "02 - Practice",
+      icon: "edit_note",
+      iconBg: "brand-gold-bg text-on-primary",
+      description: "Strengthen knowledge through regular exercises and practice."
+    },
+    {
+      number: "03 - Assess",
+      icon: "fact_check",
+      iconBg: "bg-on-primary text-primary",
+      description: "Regular tests help track progress and identify learning gaps."
+    },
+    {
+      number: "04 - Improve",
+      icon: "insights",
+      iconBg: "brand-gold-bg text-on-primary",
+      description: "Focused guidance helps students overcome difficulties and improve."
+    }
+  ];
+
+  return (
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop brand-navy-bg text-on-primary">
+      <div className="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Side: Learning Approach */}
+        <div className="lg:col-span-8">
+          <h2 className="font-headline-lg text-headline-lg mb-12">OUR LEARNING APPROACH</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 relative">
+            {steps.map((step, index) => (
+              <div 
+                key={index} 
+                className="group flex flex-col items-center text-center z-10 hover:scale-105 transition-all duration-300 ease-in-out cursor-default"
+              >
+                <div className={`w-20 h-20 rounded-full ${step.iconBg} flex items-center justify-center mb-4 group-hover:rotate-12 transition-transform duration-300`}>
+                  <span className="material-symbols-outlined text-3xl">{step.icon}</span>
+                </div>
+                <h4 className="font-label-md text-label-md mb-2 uppercase">{step.number}</h4>
+                <p className="font-body-md text-[14px] text-on-primary/80">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+            {/* Decorative line connecting steps (desktop only) */}
+            <div className="hidden md:block absolute top-10 left-10 right-10 h-0.5 bg-on-primary/20 z-0"></div>
+          </div>
+        </div>
+
+        {/* Right Side: Testimonial Highlight Side Panel */}
+        <div className="group lg:col-span-4 bg-surface text-on-surface rounded-xl p-8 shadow-sm hover:shadow-md border border-outline-variant hover:border-primary/20 hover:-translate-y-1 relative overflow-hidden transition-all duration-300 ease-in-out" id="testimonials">
+          <h3 className="font-headline-md text-[20px] text-primary mb-6">WHAT PARENTS IN TUTICORIN SAY</h3>
+          <div className="text-6xl text-outline-variant font-display-lg leading-none mb-4">&ldquo;</div>
+          
+          {/* 5 Golden Stars */}
+          <div className="flex gap-1 mb-4 brand-gold-text">
+            <span className="material-symbols-outlined fill">star</span>
+            <span className="material-symbols-outlined fill">star</span>
+            <span className="material-symbols-outlined fill">star</span>
+            <span className="material-symbols-outlined fill">star</span>
+            <span className="material-symbols-outlined fill">star</span>
+          </div>
+          
+          <p className="font-body-md text-body-md text-on-surface-variant mb-6 italic relative z-10">
+            A great place for my child to learn. The individual attention and regular tests have helped my son understand concepts much better. We are happy with his progress.
+          </p>
+          <div className="font-label-md text-label-md text-primary relative z-10">- S. Karthik</div>
+          <div className="font-caption text-caption text-on-surface-variant relative z-10">Parent of 8th Standard Student, Tuticorin</div>
+
+          {/* Academic Mockup Book/Cap Icon Decoration */}
+          <div className="absolute right-2 bottom-2 text-outline-variant/20 pointer-events-none select-none group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 origin-bottom-right">
+            <span className="material-symbols-outlined text-[80px]">school</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/Navbar.tsx">
+"use client";
+
+import { useState } from "react";
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    setIsOpen(false);
+    const element = document.getElementById(targetId);
+    if (element) {
+      const offset = 80; // height of the fixed navbar
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const navLinks = [
+    { name: "Home", id: "home" },
+    { name: "About Us", id: "about" },
+    { name: "Classes", id: "classes" },
+    { name: "Why Us", id: "why-us" },
+    { name: "Testimonials", id: "testimonials" },
+    { name: "Contact", id: "contact" }
+  ];
+
+  return (
+    <nav className="bg-surface/90 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant shadow-sm h-20 transition-all">
+      <div className="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-full">
+        {/* Brand Logo */}
+        <a 
+          className="flex items-center gap-2 text-headline-md font-headline-md font-extrabold text-primary transition-transform hover:scale-[0.98]" 
+          href="#home"
+          onClick={(e) => handleSmoothScroll(e, "home")}
+        >
+          <img 
+            alt="Raji Tuition Centre Logo" 
+            className="h-12 w-auto object-contain" 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyf9zUTJwuQKYvp-OXuN2X5dMijCCAOf9NDeS9uaXOsGSpvv5ecCFAVbsd21-Pqgvvgxj1jvTnX2y5fypPKLN6yd-nZvJjntmOB5sp-poczCPKlSoej23qzXCrBWqhjBva5sBoP3qpn_BO9IdCyMAJibsfpwzvdOGcMLf6jnSLT40XDhrequRJfSaXwRwNWewtpIPqQyVY2rq2G8f1i7MfPGe2WiDFTVHK5b2CXX2ymyfaNqjjHjOktsEf5g4SHmFcFIc"
+          />
+        </a>
+
+        {/* Navigation Links (Desktop) */}
+        <div className="hidden md:flex items-center gap-8 font-label-md text-label-md">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              className={
+                link.id === "home"
+                  ? "text-primary font-bold border-b-2 border-primary pb-1 transition-all"
+                  : "text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/5 px-2 py-1 rounded"
+              }
+              href={`#${link.id}`}
+              onClick={(e) => handleSmoothScroll(e, link.id)}
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="hidden md:flex items-center gap-4">
+          <a 
+            className="flex items-center gap-2 text-primary font-label-md text-label-md hover:opacity-80 transition-opacity" 
+            href="tel:+918940868181"
+          >
+            <span className="material-symbols-outlined">call</span>
+            +91 89408 68181
+          </a>
+          <a 
+            className="brand-navy-bg text-on-primary font-label-md text-label-md px-6 py-3 rounded hover:opacity-90 transition-opacity flex items-center gap-2" 
+            href="#enquire"
+            onClick={(e) => handleSmoothScroll(e, "enquire")}
+          >
+            Enquire Now
+            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button 
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-primary p-2 focus:outline-none"
+          aria-label="Toggle Menu"
+        >
+          <span className="material-symbols-outlined">{isOpen ? "close" : "menu"}</span>
+        </button>
+      </div>
+
+      {/* Mobile Menu Drawer */}
+      <div 
+        className={`fixed left-0 right-0 top-20 bg-surface border-b border-outline-variant shadow-md transition-all duration-300 md:hidden z-40 ${
+          isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
+        }`}
+      >
+        <div className="flex flex-col p-6 space-y-4 font-label-md text-label-md">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => handleSmoothScroll(e, link.id)}
+              className="text-on-surface-variant hover:text-primary transition-colors py-2 px-3 rounded hover:bg-primary/5"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="pt-4 border-t border-outline-variant flex flex-col gap-4">
+            <a 
+              className="flex items-center justify-center gap-2 text-primary py-2.5 hover:opacity-80 transition-opacity" 
+              href="tel:+918940868181"
+            >
+              <span className="material-symbols-outlined">call</span>
+              +91 89408 68181
+            </a>
+            <a 
+              className="brand-navy-bg text-on-primary py-3 rounded text-center flex items-center justify-center gap-2 hover:opacity-90 transition-opacity" 
+              href="#enquire"
+              onClick={(e) => handleSmoothScroll(e, "enquire")}
+            >
+              Enquire Now
+              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+</file>
+
+<file path="components/WhyChooseUs.tsx">
+"use client";
+
+export default function WhyChooseUs() {
+  const points = [
+    {
+      title: "Individual Attention",
+      icon: "groups",
+      iconClass: "text-primary",
+      description: "Personalised guidance based on each student's learning needs."
+    },
+    {
+      title: "All Subjects",
+      icon: "menu_book",
+      iconClass: "brand-gold-text",
+      description: "Complete academic support across all major school subjects."
+    },
+    {
+      title: "Regular Tests",
+      icon: "assignment_turned_in",
+      iconClass: "text-primary",
+      description: "Regular assessments to track progress and improve performance."
+    },
+    {
+      title: "Strong Concepts",
+      icon: "lightbulb",
+      iconClass: "brand-gold-text",
+      description: "Focus on understanding core concepts rather than just memorising."
+    },
+    {
+      title: "Personalised Learning",
+      icon: "person_search",
+      iconClass: "text-primary",
+      description: "Teaching approaches adapted to match each student's unique level."
+    },
+    {
+      title: "Better Results",
+      icon: "trending_up",
+      iconClass: "brand-gold-text",
+      description: "Consistent practice and guidance to improve overall academic results."
+    }
+  ];
+
+  return (
+    <>
+      <div id="about" className="scroll-mt-24" />
+      <section className="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="why-us">
+        <div className="text-center mb-16">
+          <h2 className="font-headline-lg text-headline-lg text-primary mb-4">
+            WHY CHOOSE RAJI TUITION CENTRE?
+          </h2>
+          <div className="w-24 h-1 brand-gold-bg mx-auto"></div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {points.map((pt, index) => (
+            <div 
+              key={index} 
+              className="group flex flex-col items-center text-center p-6 hover:-translate-y-1 transition-all duration-300 ease-in-out"
+            >
+              <span className={`material-symbols-outlined ${pt.iconClass} text-5xl mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                {pt.icon}
+              </span>
+              <h4 className="font-headline-md text-[20px] text-primary mb-2">
+                {pt.title}
+              </h4>
+              <p className="font-body-md text-on-surface-variant">
+                {pt.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "intern-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.31.0",
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>
