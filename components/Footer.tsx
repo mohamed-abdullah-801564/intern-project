@@ -25,17 +25,18 @@ export default function Footer() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         {/* Brand Column */}
         <div className="flex flex-col gap-4">
-          <a 
-            className="inline-block bg-white p-2 rounded w-max" 
+          <a
             href="#home"
             onClick={(e) => handleSmoothScroll(e, "home")}
+            className="inline-flex items-center justify-center bg-white p-2 rounded-xl w-24 h-24 shadow-sm hover:opacity-95 transition-opacity shrink-0"
           >
             <Image 
               alt="Raji Tuition Centre Logo" 
-              className="h-16 w-auto object-contain" 
+              className="w-full h-full object-contain" 
               src="/logo.png"
-              width={240}
-              height={64}
+              width={80}
+              height={80}
+              style={{ width: "auto", height: "auto" }}
             />
           </a>
           <h4 className="text-headline-md font-headline-md font-bold text-on-primary mt-4">

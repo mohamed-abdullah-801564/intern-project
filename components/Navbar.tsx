@@ -38,7 +38,7 @@ export default function Navbar() {
       <div className="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-full">
         {/* Brand Logo */}
         <a 
-          className="flex items-center gap-2 text-headline-md font-headline-md font-extrabold text-primary transition-transform hover:scale-[0.98]" 
+          className="flex items-center py-1 shrink-0" 
           href="#home"
           onClick={(e) => handleSmoothScroll(e, "home")}
         >
@@ -46,8 +46,9 @@ export default function Navbar() {
             alt="Raji Tuition Centre Logo" 
             className="h-12 w-auto object-contain" 
             src="/logo.png"
-            width={180}
-            height={48}
+            width={60}
+            height={60}
+            style={{ width: "auto", height: "auto" }}
             priority
           />
         </a>
